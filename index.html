@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR" data-lysy-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Lysy</title>
+<meta name="description" content="Lysy — foco, pausas, musicoterapia e aromaterapia.">
+<meta name="theme-color" content="#0f1628">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lysy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  /* sem overflow:hidden na raiz: no iPhone instalado ele recortava a parte de baixo do app */
+  html, body { margin: 0; height: 100%; background: #0f1628; overscroll-behavior: none; }
+  body { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  /* Palco: no celular, o quadro do Figma ocupa a tela inteira (altura definida pelo motor). */
+  #stage { position: fixed; left: 0; right: 0; top: 0; height: 100vh; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #070a14; overflow: hidden; }
+  #stage.full { align-items: flex-start; background: linear-gradient(to bottom, var(--edge-head) 0, var(--edge-head) 9%, var(--edge-body) 15%, var(--edge-body) 84%, var(--edge-nav) 91%, var(--edge-nav) 100%); }
+  :root { --edge-head: #241f5e; --edge-body: #0f1628; --edge-nav: #34257a; }
+  :root[data-lysy-theme="light"] { --edge-head: #6e5bc8; --edge-body: #d6cbfb; --edge-nav: #34257a; }
+  #device { position: relative; flex: none; width: 430px; height: 932px; overflow: hidden; border-radius: 28px; background: #0f1628; touch-action: none; }
+  #device.full { border-radius: 0; }
+  #viewport { position: absolute; inset: 0; overflow: hidden; }
+  .screen { position: absolute; left: 0; top: 0; width: 430px; height: 932px; }
+  .screen > svg { display: block; width: 430px; height: 932px; overflow: hidden; }
+  .screen svg * { pointer-events: none; transform-box: view-box; transform-origin: 0 0; }
+  .screen svg .hs { pointer-events: all; cursor: pointer; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #f4e8e6; font: 500 15px Inter, system-ui, sans-serif; background: #0f1628; }
+  #keyinput { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; font-size: 16px; color: transparent; background: transparent; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="device">
+    <div id="viewport"></div>
+    <div id="loading">Carregando…</div>
+  </div>
+</div>
+<input id="keyinput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Entrada de texto">
+<script>window.LYSY_BUNDLED = true; window.LYSY_PWA = true;</script>
+<script src="data/app.js" charset="utf-8"></script>
+<script src="js/engine.js" charset="utf-8"></script>
+<script>
+  // Funciona offline depois da primeira abertura (todas as telas, componentes, imagens e fontes ficam guardadas)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(err => console.warn('service worker:', err)));
+  }
+</script>
+</body>
+</html>
